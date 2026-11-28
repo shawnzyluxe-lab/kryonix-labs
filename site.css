@@ -1,5 +1,5 @@
 /* Kryonix Labs — editorial site system */
-:root{--bg:#05070E;--bg2:#0A0E1A;--card:#0F1423;--line:rgba(255,255,255,.08);--text:#F5F7FF;--muted:#9AA3C7;--dim:#5E6688;--cyan:#72F2FF;--violet:#8C6FFF;--amber:#FFC46D;--life:#7DFFC2;--grad:linear-gradient(120deg,var(--cyan),var(--violet))}
+:root{--bg:#05070E;--bg2:#0A0E1A;--card:#0F1423;--line:rgba(255,255,255,.08);--text:#F5F7FF;--muted:#ADB5D6;--dim:#7C85A8;--cyan:#72F2FF;--violet:#8C6FFF;--amber:#FFC46D;--life:#7DFFC2;--grad:linear-gradient(120deg,var(--cyan),var(--violet))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -530,3 +530,6 @@ footer .fnote .live{width:6px;height:6px;border-radius:50%;background:var(--life
 .cf-bar i{display:block;height:100%;border-radius:999px;background:rgba(255,255,255,.28)}.cf-bar i.t{background:linear-gradient(90deg,#72F2FF,#8C6FFF)}
 @media (max-width:1100px){.cf-flow{grid-template-columns:repeat(3,1fr)}.cf-flow li::after{display:none}}
 @media (max-width:640px){.cf-flow{grid-template-columns:1fr}.cf-v{min-height:0}}
+
+.acc details p,main .card p,.sx p,.sx-not p,.cf-flow p,details.open .panel{color:#C4CBE6}
+.acc details p{font-size:.92rem}.cf-flow p{font-size:.84rem}
