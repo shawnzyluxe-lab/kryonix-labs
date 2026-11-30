@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Kryonix Challenge Experience | Kryonix Labs</title>
+  <meta name="description" content="An interactive experience powered by Kryonix Intelligence. Bring one business challenge, confirm what we understand and receive a reviewed Business Challenge Brief with an honest next step.">
+  <meta property="og:title" content="The Kryonix Challenge Experience | Kryonix Labs">
+  <meta property="og:description" content="An interactive experience powered by Kryonix Intelligence. Bring one business challenge and receive a reviewed Business Challenge Brief with an honest next step.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kryonixlabs.com/challenge">
+  <link rel="canonical" href="https://kryonixlabs.com/challenge">
+  <meta name="theme-color" content="#05070E">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=nav8">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="brand/logo.svg" alt="" width="26" height="26">Kryonix Labs</a>
+    <nav class="nav" aria-label="Main"><div class="dd"><a href="solve.html">Solutions</a><button class="dd-t" type="button" aria-expanded="false" aria-label="More about Solutions"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd-m"><a href="client-portal.html">Client Portal</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a></div></div><a href="intelligence.html">How it works</a><a href="review.html">The Review</a><div class="dd"><a href="company.html">Company</a><button class="dd-t" type="button" aria-expanded="false" aria-label="More about Company"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd-m"><a href="why-kryonix.html">Why Kryonix</a><a href="company.html#mission">Mission</a><a href="security.html">Security</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div></div><span class="nsep" aria-hidden="true"></span><a class="signin" href="/portal/" rel="nofollow">Sign in</a><button class="nav-t" type="button" aria-expanded="false" aria-label="Open menu"><svg class="ico-open" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="ico-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></nav>
+  </header>
+  <main id="main">
+    <section class="screen"><div class="w">
+      <div class="rhead">
+        <div><p class="k">Challenge Experience</p><h1 class="title">An interactive experience <span class="mute">powered by Kryonix Intelligence.</span></h1></div>
+        <div><p class="lede" style="margin:0">Bring us one business challenge. Confirm what we understand, respond to focused follow-up questions and receive a reviewed Business Challenge Brief with an honest next step.</p>
+        <p class="note"><i class="dot"></i>This is not a software tour or instant AI diagnosis. Kryonix uses your guided responses to prepare a reviewed Business Challenge Brief. It does not diagnose causes or replace a paid engagement, and your Brief is reviewed by Kryonix before release.</p></div>
+      </div>
+
+      <div class="inquiry" id="cx-start">
+        <p class="k">Start your challenge</p>
+        <p class="quiet">A few minutes of your own words. Skip anything you would rather not share — unknowns are useful to us too.</p>
+        <form id="cx-form" novalidate>
+          <div class="field"><label for="cx-name">Your name</label><input id="cx-name" name="contact_name" autocomplete="name" maxlength="120"></div>
+          <div class="field"><label for="cx-email">Work email</label><input id="cx-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+          <div class="field"><label for="cx-company">Company</label><input id="cx-company" name="company" autocomplete="organization" maxlength="160"></div>
+          <div class="field field-wide"><label for="cx-challenge">What is the business challenge, in your words?</label><textarea id="cx-challenge" name="challenge" rows="4" required maxlength="4000" placeholder="e.g. Invoices go out late, the office retypes everything by hand, and we cannot tell which jobs are profitable until the month closes."></textarea><span class="hint">Don’t include passwords, account numbers or confidential records. Full evidence is collected later, inside an accepted engagement.</span></div>
+          <div class="field-wide"><label for="cx-objective">What would a good outcome look like?</label><textarea id="cx-objective" name="objective" rows="2" maxlength="2000"></textarea></div>
+          <div class="field"><label for="cx-situation">What is happening today?</label><textarea id="cx-situation" name="current_situation" rows="3" maxlength="2000"></textarea></div>
+          <div class="field"><label for="cx-impact">What does it cost you — time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
+          <div class="field"><label for="cx-people">Who and what is involved — people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="2" maxlength="2000"></textarea></div>
+          <div class="field"><label for="cx-constraints">Any constraints we should respect?</label><textarea id="cx-constraints" name="constraints" rows="2" maxlength="2000"></textarea></div>
+          <div class="field"><label for="cx-authority">Who would make the decision?</label><input id="cx-authority" name="authority" maxlength="500" placeholder="e.g. I decide; our operations lead implements"></div>
+          <div class="field"><label for="cx-timing">When does it need to move, and why?</label><input id="cx-timing" name="timing" maxlength="500"></div>
+          <div class="field"><label for="cx-info">What information do you already have? What is unclear or missing?</label><textarea id="cx-info" name="information" rows="2" maxlength="2000"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="cx-web">Website</label><input id="cx-web" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field-wide form-foot">
+            <button class="pill solid" type="submit" id="cx-submit">Submit for Kryonix review</button>
+            <p class="fine" id="cx-status" role="status" aria-live="polite">No charge to submit. We reply with a reviewed Business Challenge Brief.</p>
+          </div>
+          <p class="fine field-wide privacy">We use these details only to review your challenge and respond. They are stored securely, never sold, and deleted on request: <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a>.</p>
+        </form>
+      </div>
+
+      <div class="inquiry" id="cx-done" hidden>
+        <p class="k">Your challenge has been structured</p>
+        <p class="lede" style="margin:.4rem 0 .8rem">Thank you. Kryonix Intelligence has captured what you told us and a person at Kryonix will review it before anything reaches you.</p>
+        <p class="quiet">Keep this private link — it is the only way to see your Business Challenge Brief and, if you qualify, your private offer. Your Brief appears here once Kryonix has reviewed and released it.</p>
+        <p class="fine" id="cx-link"></p>
+        <div class="field-wide form-foot"><button class="pill solid" type="button" id="cx-view">View your challenge</button></div>
+      </div>
+
+      <div class="inquiry" id="cx-view-wrap" hidden>
+        <p class="k">Your challenge</p>
+        <div id="cx-view-body"></div>
+      </div>
+    </div></section>
+  </main>
+  <footer>
+    <div class="ftop">
+      <div class="fbrand">
+        <div class="fb"><img src="brand/logo.svg" alt="" width="22" height="22">Kryonix Labs</div>
+        <p>Evidence-backed decisions about how your business works.</p>
+        <p class="fnote"><span class="live"></span>Client Portal in private testing · access by invitation</p>
+      </div>
+      <div><h4>Explore</h4><a href="solve.html">Solutions</a><a href="intelligence.html">How it works</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a><a href="client-portal.html">Client Portal</a><a href="review.html">See the Review →</a></div>
+      <div><h4>Company</h4><a href="company.html">About</a><a href="why-kryonix.html">Why Kryonix</a><a href="company.html#mission">Mission</a><a href="security.html">Security</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div>
+      <div><h4>Contact</h4><a href="challenge.html">Bring us a challenge</a><a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a></div>
+    </div>
+    <div class="fbottom"><span>© <span id="year"></span> Kryonix Labs. All rights reserved.</span></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+  (function () {
+    var API = '/portal/api/challenge';
+    var LS = 'kryonix.challenge.token';
+    var $ = function (id) { return document.getElementById(id); };
+    function show(id) { ['cx-start', 'cx-done', 'cx-view-wrap'].forEach(function (s) { $(s).hidden = s !== id; }); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function statusText(st) {
+      return { submitted: 'Received — Kryonix is reviewing your challenge.', in_review: 'Under review by Kryonix.', brief_ready: 'Your Business Challenge Brief is being prepared.', brief_approved: 'Your Business Challenge Brief is approved and will be delivered shortly.', brief_delivered: 'Your Business Challenge Brief is ready below.', offer_approved: 'Kryonix has prepared a private offer for you below.', offer_accepted: 'Offer accepted — Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This challenge has been closed.' }[st] || st;
+    }
+    var token = new URLSearchParams(location.search).get('t') || localStorage.getItem(LS) || '';
+
+    function renderView(d) {
+      var h = '<p class="quiet">'+esc(d.company || '')+' · '+esc(statusText(d.status))+'</p>';
+      h += '<div class="field field-wide"><p class="k">Your challenge</p><p>'+esc(d.challenge)+'</p></div>';
+      if (d.brief) {
+        h += '<div class="field field-wide"><p class="k">Business Challenge Brief · reviewed and released by Kryonix</p><div class="privacy" style="white-space:pre-wrap">'+esc(d.brief.body)+'</div></div>';
+      }
+      if (d.offer) {
+        var t = d.offer.terms || {};
+        h += '<div class="field field-wide"><p class="k">Your private offer</p>'
+          + '<p><b>'+esc(t.scope || 'Decision Readiness Review')+'</b> · '+esc(t.price_cents != null ? '$' + (t.price_cents / 100).toLocaleString('en-US') + ' ' + (t.currency || '').toUpperCase() : '')+'</p>'
+          + '<p class="quiet">'+esc(t.timing || '')+'</p>'
+          + ((t.deliverables || []).length ? '<p class="quiet">Includes: '+esc(t.deliverables.join('; '))+'</p>' : '')
+          + '<p class="fine">Private to you. Accepting does not charge you; payment begins inside the Portal after onboarding.</p>'
+          + '<div class="form-foot"><button class="pill solid" type="button" id="cx-accept">Accept this offer</button><p class="fine" id="cx-accept-status" role="status" aria-live="polite"></p></div></div>';
+      }
+      $('cx-view-body').innerHTML = h;
+      var btn = $('cx-accept');
+      if (btn) btn.addEventListener('click', accept);
+    }
+    function load() {
+      if (!token) { show('cx-start'); return; }
+      fetch(API + '/status?token=' + encodeURIComponent(token), { credentials: 'omit' }).then(function (r) {
+        if (!r.ok) { localStorage.removeItem(LS); show('cx-start'); return; }
+        return r.json();
+      }).then(function (d) { if (d) renderView(d); }).catch(function () { show('cx-start'); });
+    }
+    function accept() {
+      var st = $('cx-accept-status'); st.textContent = 'Recording your acceptance…';
+      fetch(API + '/accept', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+        if (!x.ok) { st.textContent = x.j.error || 'Could not record acceptance. Please try again or email contact@kryonixlabs.com.'; return; }
+        st.textContent = 'Accepted. Kryonix will invite you to the Portal to begin your engagement. Watch this page for your next step.';
+        var b = $('cx-accept'); if (b) b.disabled = true;
+      }).catch(function () { st.textContent = 'Network error. Please try again.'; });
+    }
+    $('cx-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, st = $('cx-status');
+      if (f.website.value) { show('cx-done'); return; } // honeypot: pretend success
+      var challenge = f.challenge.value.trim(), email = f.email.value.trim();
+      if (challenge.length < 20) { st.textContent = 'Please describe your challenge in at least a sentence or two.'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please enter a valid work email.'; return; }
+      var val = function (n) { return (f.elements[n].value || '').trim(); };
+      var normalized = {};
+      [['objective', 'objective'], ['current_situation', 'current_situation'], ['reported_impact', 'reported_impact'], ['people_processes_systems', 'people_processes_systems'], ['constraints', 'constraints'], ['authority', 'authority'], ['timing', 'timing'], ['information', 'information_availability']].forEach(function (p) { if (val(p[0])) normalized[p[1]] = val(p[0]); });
+      var btn = $('cx-submit'); btn.disabled = true; st.textContent = 'Structuring your challenge…';
+      fetch(API, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, company: val('company'), contact_name: val('contact_name'), challenge: challenge, normalized: normalized }) }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); }).then(function (x) {
+        btn.disabled = false;
+        if (x.status === 201 && x.j.access_token) {
+          token = x.j.access_token; localStorage.setItem(LS, token);
+          var url = location.pathname + '?t=' + encodeURIComponent(token);
+          history.replaceState(null, '', url);
+          $('cx-link').innerHTML = 'Your private link: <a href="' + esc(url) + '">' + esc(url) + '</a>';
+          show('cx-done');
+        } else {
+          st.textContent = x.j.error || 'We could not submit your challenge. Please try again or email contact@kryonixlabs.com.';
+        }
+      }).catch(function () { btn.disabled = false; st.textContent = 'Network error. Please try again.'; });
+    });
+    $('cx-view').addEventListener('click', function () { show('cx-view-wrap'); load(); });
+    if (token) { show('cx-view-wrap'); load(); }
+  })();
+  </script>
+  <script src="menu.js?v=nav4"></script>
+</body>
+</html>
