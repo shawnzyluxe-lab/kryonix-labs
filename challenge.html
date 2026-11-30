@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://kryonixlabs.com/challenge">
   <meta name="theme-color" content="#05070E">
   <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
   <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -120,7 +121,7 @@
     }
     function load() {
       if (!token) { show('cx-start'); return; }
-      fetch(API + '/status?token=' + encodeURIComponent(token), { credentials: 'omit' }).then(function (r) {
+      fetch(API + '/status', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) {
         if (!r.ok) { localStorage.removeItem(LS); show('cx-start'); return; }
         return r.json();
       }).then(function (d) { if (d) renderView(d); }).catch(function () { show('cx-start'); });
