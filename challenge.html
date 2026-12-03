@@ -18,6 +18,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=nav8">
   <script>document.documentElement.className = "js";</script>
+  <style>
+.cx[hidden],.cx-step[hidden],.cx-btn[hidden]{display:none!important}
+.cx{margin-top:56px;display:flex;justify-content:center}
+.cx-card{width:100%;max-width:720px;background:#fff;color:#0E1220;border-radius:24px;border:1px solid #E4E7EF;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:clamp(28px,5vw,48px)}
+.cx-meta{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#6A7186;font-weight:600}
+.cx-bar{height:4px;border-radius:2px;background:#E9ECF3;margin:14px 0 34px;overflow:hidden}
+.cx-bar i{display:block;height:100%;width:20%;background:#0E1220;border-radius:2px;transition:width .3s ease}
+.cx-step{border:0;margin:0;padding:0;min-width:0;display:grid;gap:22px}
+.cx-step legend{padding:0;margin:0 0 4px;float:left;width:100%}
+.cx-step legend+*{clear:both}
+.cx-card h2{font-size:clamp(1.45rem,2.6vw,1.9rem);letter-spacing:-.02em;font-weight:600;line-height:1.2;margin:0 0 8px;color:#0E1220}
+.cx-step legend p,.cx-sub{margin:0;color:#5A6175;font-size:.98rem;line-height:1.6}
+.cx-sub+.cx-sub{margin-top:12px}
+.cx-f{display:grid;gap:8px}
+.cx-f label{font-size:.9rem;font-weight:500;color:#2A3042;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cx-f .req{font-size:.72rem;color:#8A90A2;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.cx-f input,.cx-f textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:#0E1220;background:#fff;border:1px solid #D5D9E3;border-radius:12px;padding:13px 15px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.cx-f textarea{resize:vertical;min-height:96px;line-height:1.55}
+.cx-f input::placeholder,.cx-f textarea::placeholder{color:#A3A9B8}
+.cx-f input:focus,.cx-f textarea:focus{border-color:#0E1220;box-shadow:0 0 0 3px rgba(14,18,32,.12)}
+.cx-f [aria-invalid=true]{border-color:#C2361F;box-shadow:0 0 0 3px rgba(194,54,31,.12)}
+.cx-hint{font-size:.82rem;color:#7A8093;line-height:1.5}
+.cx-nav{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:24px;border-top:1px solid #EDEFF4}
+.cx-nav.end{justify-content:flex-end;border-top:0;padding-top:0;margin-top:24px}
+.cx-saved{flex:1;font-size:.8rem;color:#8A90A2;text-align:center}
+.cx-btn{font:inherit;font-weight:600;font-size:.95rem;border-radius:999px;padding:13px 26px;border:1px solid #0E1220;background:#0E1220;color:#fff;cursor:pointer;white-space:nowrap}
+.cx-btn:hover{background:#262C3F}
+.cx-btn.ghost{background:#fff;color:#0E1220;border-color:#D5D9E3}
+.cx-btn.ghost:hover{border-color:#0E1220;background:#fff}
+.cx-btn:disabled{opacity:.5;cursor:not-allowed}
+.cx-btn:focus-visible{outline:2px solid #0E1220;outline-offset:3px}
+.cx-status{margin:18px 0 0;font-size:.9rem;color:#C2361F;min-height:0}
+.cx-status:empty{display:none}
+.cx-review{margin:8px 0 0;display:grid;gap:0;border:1px solid #E4E7EF;border-radius:14px;overflow:hidden}
+.cx-review div{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:14px;padding:14px 16px;border-bottom:1px solid #EDEFF4;align-items:start}
+.cx-review div:last-child{border-bottom:0}
+.cx-review dt{font-size:.84rem;color:#6A7186;margin:0}
+.cx-review dd{margin:0;font-size:.92rem;color:#0E1220;white-space:pre-wrap;word-break:break-word}
+.cx-review dd.none{color:#A3A9B8;font-style:italic}
+.cx-review button{font:inherit;font-size:.8rem;color:#0E1220;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.cx-free{margin:20px 0 0;padding:16px 18px;border-radius:14px;background:#F4F6FA;color:#3A4155;font-size:.92rem;line-height:1.6}
+.cx-free b{color:#0E1220}
+.cx-privacy{margin:24px 0 0;font-size:.8rem;color:#8A90A2;line-height:1.55}
+.cx-privacy a,.cx-link a,.cx-card .cx-sub a{color:#0E1220}
+.cx-k{margin:0 0 10px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#6A7186;font-weight:600}
+.cx-link{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:#F4F6FA;font-size:.85rem;word-break:break-all;color:#3A4155}
+.cx-block{margin-top:22px;padding-top:22px;border-top:1px solid #EDEFF4}
+.cx-block p{margin:0;color:#2A3042;font-size:.95rem;line-height:1.6}
+.cx-block .cx-k{margin-bottom:8px}
+.cx-brief{white-space:pre-wrap;background:#F4F6FA;border-radius:12px;padding:16px 18px;font-size:.93rem;line-height:1.6;color:#1E2333}
+.cx-pill{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#3A4155;background:#F4F6FA;border-radius:999px;padding:6px 12px}
+.cx-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#2F9E6E}
+@media (max-width:640px){.cx{margin-top:32px}.cx-card{border-radius:18px;padding:24px 20px}.cx-nav{flex-wrap:wrap}.cx-saved{order:3;flex-basis:100%;text-align:left}.cx-nav .cx-btn{flex:1}.cx-review div{grid-template-columns:1fr auto;gap:4px 12px}.cx-review dt{grid-column:1}.cx-review button{grid-column:2;grid-row:1}.cx-review dd{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.cx-bar i{transition:none}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,45 +85,72 @@
       <div class="rhead">
         <div><p class="k">Challenge Experience</p><h1 class="title">An interactive experience <span class="mute">powered by Kryonix Intelligence.</span></h1></div>
         <div><p class="lede" style="margin:0">Bring us one business challenge. Confirm what we understand, respond to focused follow-up questions and receive a reviewed Business Challenge Brief with an honest next step.</p>
-        <p class="note"><i class="dot"></i>This is not a software tour or instant AI diagnosis. Kryonix uses your guided responses to prepare a reviewed Business Challenge Brief. It does not diagnose causes or replace a paid engagement, and your Brief is reviewed by Kryonix before release.</p></div>
+        <p class="note"><i class="dot"></i>This is not a software tour or instant AI diagnosis. Kryonix uses your guided responses to prepare a reviewed Business Challenge Brief. It does not diagnose causes or replace a paid engagement. Your Business Challenge Brief is complimentary and reviewed by Kryonix before delivery.</p></div>
       </div>
 
-      <div class="inquiry" id="cx-start">
-        <p class="k">Start your challenge</p>
-        <p class="quiet">A few minutes of your own words. Skip anything you would rather not share — unknowns are useful to us too.</p>
-        <form id="cx-form" novalidate>
-          <div class="field"><label for="cx-name">Your name</label><input id="cx-name" name="contact_name" autocomplete="name" maxlength="120"></div>
-          <div class="field"><label for="cx-email">Work email</label><input id="cx-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-          <div class="field"><label for="cx-company">Company</label><input id="cx-company" name="company" autocomplete="organization" maxlength="160"></div>
-          <div class="field field-wide"><label for="cx-challenge">What is the business challenge, in your words?</label><textarea id="cx-challenge" name="challenge" rows="4" required maxlength="4000" placeholder="e.g. Invoices go out late, the office retypes everything by hand, and we cannot tell which jobs are profitable until the month closes."></textarea><span class="hint">Don’t include passwords, account numbers or confidential records. Full evidence is collected later, inside an accepted engagement.</span></div>
-          <div class="field-wide"><label for="cx-objective">What would a good outcome look like?</label><textarea id="cx-objective" name="objective" rows="2" maxlength="2000"></textarea></div>
-          <div class="field"><label for="cx-situation">What is happening today?</label><textarea id="cx-situation" name="current_situation" rows="3" maxlength="2000"></textarea></div>
-          <div class="field"><label for="cx-impact">What does it cost you — time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
-          <div class="field"><label for="cx-people">Who and what is involved — people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="2" maxlength="2000"></textarea></div>
-          <div class="field"><label for="cx-constraints">Any constraints we should respect?</label><textarea id="cx-constraints" name="constraints" rows="2" maxlength="2000"></textarea></div>
-          <div class="field"><label for="cx-authority">Who would make the decision?</label><input id="cx-authority" name="authority" maxlength="500" placeholder="e.g. I decide; our operations lead implements"></div>
-          <div class="field"><label for="cx-timing">When does it need to move, and why?</label><input id="cx-timing" name="timing" maxlength="500"></div>
-          <div class="field"><label for="cx-info">What information do you already have? What is unclear or missing?</label><textarea id="cx-info" name="information" rows="2" maxlength="2000"></textarea></div>
-          <div class="hp" aria-hidden="true"><label for="cx-web">Website</label><input id="cx-web" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="field-wide form-foot">
-            <button class="pill solid" type="submit" id="cx-submit">Submit for Kryonix review</button>
-            <p class="fine" id="cx-status" role="status" aria-live="polite">No charge to submit. We reply with a reviewed Business Challenge Brief.</p>
-          </div>
-          <p class="fine field-wide privacy">We use these details only to review your challenge and respond. They are stored securely, never sold, and deleted on request: <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a>.</p>
-        </form>
+      <div class="cx" id="cx-start">
+        <div class="cx-card">
+          <div class="cx-meta"><span id="cx-stepno">Step 1 of 4</span><span id="cx-steplabel">About you</span></div>
+          <div class="cx-bar" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="cx-barfill"></i></div>
+          <form id="cx-form" novalidate>
+            <fieldset class="cx-step" data-label="About you">
+              <legend><h2>Let’s start with you.</h2><p>Tell us who you are so we can return your Brief to the right person.</p></legend>
+              <div class="cx-f"><label for="cx-name">Your name</label><input id="cx-name" name="contact_name" autocomplete="name" maxlength="120" placeholder="Enter your name"></div>
+              <div class="cx-f"><label for="cx-email">Work email <span class="req">Required</span></label><input id="cx-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@company.com"></div>
+              <div class="cx-f"><label for="cx-company">Company</label><input id="cx-company" name="company" autocomplete="organization" maxlength="160" placeholder="Your company"></div>
+            </fieldset>
+            <fieldset class="cx-step" data-label="Your challenge" hidden>
+              <legend><h2>What’s the challenge?</h2><p>Your own words are enough. You don’t need a solution or a technical specification.</p></legend>
+              <div class="cx-f"><label for="cx-challenge">What is the business challenge, in your words? <span class="req">Required</span></label><textarea id="cx-challenge" name="challenge" rows="5" required maxlength="4000" placeholder="e.g. Invoices go out late, the office retypes everything by hand, and we cannot tell which jobs are profitable until the month closes."></textarea><span class="cx-hint">Don’t include passwords, account numbers or confidential records. Full evidence is collected later, inside an accepted engagement.</span></div>
+              <div class="cx-f"><label for="cx-objective">What would a good outcome look like?</label><textarea id="cx-objective" name="objective" rows="3" maxlength="2000"></textarea></div>
+            </fieldset>
+            <fieldset class="cx-step" data-label="Today" hidden>
+              <legend><h2>Where things stand today.</h2><p>Skip anything you’d rather not share — unknowns are useful to us too.</p></legend>
+              <div class="cx-f"><label for="cx-situation">What is happening today?</label><textarea id="cx-situation" name="current_situation" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-impact">What does it cost you — time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-people">Who and what is involved — people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="3" maxlength="2000"></textarea></div>
+            </fieldset>
+            <fieldset class="cx-step" data-label="The decision" hidden>
+              <legend><h2>The decision around it.</h2><p>This helps us write the Brief for the person who decides.</p></legend>
+              <div class="cx-f"><label for="cx-constraints">Any constraints we should respect?</label><textarea id="cx-constraints" name="constraints" rows="2" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-authority">Who would make the decision?</label><input id="cx-authority" name="authority" maxlength="500" placeholder="e.g. I decide; our operations lead implements"></div>
+              <div class="cx-f"><label for="cx-timing">When does it need to move, and why?</label><input id="cx-timing" name="timing" maxlength="500"></div>
+              <div class="cx-f"><label for="cx-info">What information do you already have? What is unclear or missing?</label><textarea id="cx-info" name="information" rows="2" maxlength="2000"></textarea></div>
+            </fieldset>
+            <section class="cx-step" data-label="Review" hidden aria-labelledby="cx-rv-h">
+              <h2 id="cx-rv-h">Review before you submit.</h2><p class="cx-sub">Check your answers. Use Back or Edit to change anything.</p>
+              <dl class="cx-review" id="cx-review"></dl>
+              <p class="cx-free"><b>Your Business Challenge Brief is complimentary.</b> A person at Kryonix reviews it before it is delivered to you. Submitting creates no engagement and no charge.</p>
+            </section>
+            <div class="hp" aria-hidden="true"><label for="cx-web">Website</label><input id="cx-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <p class="cx-status" id="cx-status" role="status" aria-live="polite"></p>
+            <div class="cx-nav">
+              <button class="cx-btn ghost" type="button" id="cx-back" hidden>Back</button>
+              <span class="cx-saved" id="cx-saved">Your answers are kept on this device until you submit.</span>
+              <button class="cx-btn" type="button" id="cx-next">Continue</button>
+              <button class="cx-btn" type="submit" id="cx-submit" hidden>Submit for Kryonix review</button>
+            </div>
+          </form>
+          <p class="cx-privacy">We use these details only to review your challenge and respond. They are stored securely, never sold, and deleted on request: <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
       </div>
 
-      <div class="inquiry" id="cx-done" hidden>
-        <p class="k">Your challenge has been structured</p>
-        <p class="lede" style="margin:.4rem 0 .8rem">Thank you. Kryonix Intelligence has captured what you told us and a person at Kryonix will review it before anything reaches you.</p>
-        <p class="quiet">Keep this private link — it is the only way to see your Business Challenge Brief and, if you qualify, your private offer. Your Brief appears here once Kryonix has reviewed and released it.</p>
-        <p class="fine" id="cx-link"></p>
-        <div class="field-wide form-foot"><button class="pill solid" type="button" id="cx-view">View your challenge</button></div>
+      <div class="cx" id="cx-done" hidden>
+        <div class="cx-card">
+          <p class="cx-k">Received</p>
+          <h2>Thank you. Your challenge is with Kryonix.</h2>
+          <p class="cx-sub">Kryonix Intelligence has structured what you told us. A person at Kryonix reviews it before anything reaches you. Your Business Challenge Brief is complimentary.</p>
+          <p class="cx-sub">Keep this private link — it is the only way to see your Brief and, if you qualify, your private offer. Your Brief appears there once Kryonix has reviewed and released it.</p>
+          <p class="cx-link" id="cx-link"></p>
+          <div class="cx-nav end"><button class="cx-btn" type="button" id="cx-view">View your challenge</button></div>
+        </div>
       </div>
 
-      <div class="inquiry" id="cx-view-wrap" hidden>
-        <p class="k">Your challenge</p>
-        <div id="cx-view-body"></div>
+      <div class="cx" id="cx-view-wrap" hidden>
+        <div class="cx-card">
+          <p class="cx-k">Your challenge</p>
+          <div id="cx-view-body"><p class="cx-sub">Loading…</p></div>
+        </div>
       </div>
     </div></section>
   </main>
@@ -92,6 +174,7 @@
   (function () {
     var API = '/portal/api/challenge';
     var LS = 'kryonix.challenge.token';
+    var DRAFT = 'kryonix.challenge.draft';
     var $ = function (id) { return document.getElementById(id); };
     function show(id) { ['cx-start', 'cx-done', 'cx-view-wrap'].forEach(function (s) { $(s).hidden = s !== id; }); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -99,21 +182,79 @@
       return { submitted: 'Received — Kryonix is reviewing your challenge.', in_review: 'Under review by Kryonix.', brief_ready: 'Your Business Challenge Brief is being prepared.', brief_approved: 'Your Business Challenge Brief is approved and will be delivered shortly.', brief_delivered: 'Your Business Challenge Brief is ready below.', offer_approved: 'Kryonix has prepared a private offer for you below.', offer_accepted: 'Offer accepted — Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This challenge has been closed.' }[st] || st;
     }
     var token = new URLSearchParams(location.search).get('t') || localStorage.getItem(LS) || '';
+    var form = $('cx-form');
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.cx-step'));
+    var cur = 0, QUESTIONS = 4;
+    var fields = Array.prototype.slice.call(form.querySelectorAll('.cx-step input, .cx-step textarea'));
+
+    function saveDraft() { try { var d = {}; fields.forEach(function (f) { if (f.value) d[f.name] = f.value; }); d._step = cur; sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
+    function loadDraft() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); if (!d) return 0; fields.forEach(function (f) { if (d[f.name]) f.value = d[f.name]; }); return Math.min(Math.max(d._step | 0, 0), steps.length - 1); } catch (e) { return 0; } }
+    function say(t) { $('cx-status').textContent = t || ''; }
+    function invalid(el, msg) { el.setAttribute('aria-invalid', 'true'); el.focus(); say(msg); return false; }
+    function validate(i) {
+      fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
+      say('');
+      if (i === 0) { var em = form.email.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return invalid(form.email, 'Please enter a valid work email.'); }
+      if (i === 1) { if (form.challenge.value.trim().length < 20) return invalid(form.challenge, 'Please describe your challenge in at least a sentence or two.'); }
+      return true;
+    }
+    function renderReview() {
+      var h = '';
+      for (var i = 0; i < QUESTIONS; i++) {
+        steps[i].querySelectorAll('input, textarea').forEach(function (f) {
+          var lbl = form.querySelector('label[for="' + f.id + '"]');
+          var txt = lbl ? lbl.childNodes[0].textContent.trim() : f.name;
+          var v = f.value.trim();
+          h += '<div><dt>' + esc(txt) + '</dt><dd' + (v ? '' : ' class="none"') + '>' + (v ? esc(v) : 'Not provided') + '</dd><button type="button" data-step="' + i + '" data-focus="' + f.id + '" aria-label="Edit ' + esc(txt) + '">Edit</button></div>';
+        });
+      }
+      $('cx-review').innerHTML = h;
+      $('cx-review').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.step, b.dataset.focus); }); });
+    }
+    function go(i, focusId) {
+      cur = i;
+      steps.forEach(function (s, j) { s.hidden = j !== i; });
+      var review = i === steps.length - 1;
+      $('cx-stepno').textContent = review ? 'Final step' : 'Step ' + (i + 1) + ' of ' + QUESTIONS;
+      $('cx-steplabel').textContent = steps[i].dataset.label;
+      $('cx-barfill').style.width = ((i + 1) / steps.length * 100) + '%';
+      form.parentNode.querySelector('.cx-bar').setAttribute('aria-valuenow', i + 1);
+      $('cx-back').hidden = i === 0;
+      $('cx-next').hidden = review;
+      $('cx-submit').hidden = !review;
+      if (review) renderReview();
+      say('');
+      saveDraft();
+      var target = focusId ? $(focusId) : steps[i].querySelector('h2, input, textarea');
+      if (target) { if (!focusId) target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      var top = $('cx-start').getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top: top });
+    }
+    $('cx-next').addEventListener('click', function () { if (validate(cur)) go(cur + 1); });
+    $('cx-back').addEventListener('click', function () { go(cur - 1); });
+    fields.forEach(function (f) { f.addEventListener('input', function () { f.removeAttribute('aria-invalid'); saveDraft(); }); });
+    form.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); if (cur < steps.length - 1) $('cx-next').click(); }
+    });
 
     function renderView(d) {
-      var h = '<p class="quiet">'+esc(d.company || '')+' · '+esc(statusText(d.status))+'</p>';
-      h += '<div class="field field-wide"><p class="k">Your challenge</p><p>'+esc(d.challenge)+'</p></div>';
+      var h = '<p class="cx-pill">' + esc(statusText(d.status)) + '</p>';
+      if (d.company) h += '<p class="cx-sub" style="margin-top:12px">' + esc(d.company) + '</p>';
+      h += '<div class="cx-block"><p class="cx-k">Your challenge</p><p>' + esc(d.challenge) + '</p></div>';
       if (d.brief) {
-        h += '<div class="field field-wide"><p class="k">Business Challenge Brief · reviewed and released by Kryonix</p><div class="privacy" style="white-space:pre-wrap">'+esc(d.brief.body)+'</div></div>';
+        h += '<div class="cx-block"><p class="cx-k">Business Challenge Brief · complimentary · reviewed and released by Kryonix</p><div class="cx-brief">' + esc(d.brief.body) + '</div></div>';
+      } else if (d.status !== 'closed') {
+        h += '<div class="cx-block"><p class="cx-k">Business Challenge Brief</p><p>Your complimentary Brief will appear here once a person at Kryonix has reviewed and released it.</p></div>';
       }
       if (d.offer) {
         var t = d.offer.terms || {};
-        h += '<div class="field field-wide"><p class="k">Your private offer</p>'
-          + '<p><b>'+esc(t.scope || 'Decision Readiness Review')+'</b> · '+esc(t.price_cents != null ? '$' + (t.price_cents / 100).toLocaleString('en-US') + ' ' + (t.currency || '').toUpperCase() : '')+'</p>'
-          + '<p class="quiet">'+esc(t.timing || '')+'</p>'
-          + ((t.deliverables || []).length ? '<p class="quiet">Includes: '+esc(t.deliverables.join('; '))+'</p>' : '')
-          + '<p class="fine">Private to you. Accepting does not charge you; payment begins inside the Portal after onboarding.</p>'
-          + '<div class="form-foot"><button class="pill solid" type="button" id="cx-accept">Accept this offer</button><p class="fine" id="cx-accept-status" role="status" aria-live="polite"></p></div></div>';
+        h += '<div class="cx-block"><p class="cx-k">Your private offer</p>'
+          + '<p><b>' + esc(t.scope || 'Decision Readiness Review') + '</b>' + (t.price_cents != null ? ' · ' + esc('$' + (t.price_cents / 100).toLocaleString('en-US') + ' ' + (t.currency || '').toUpperCase()) : '') + '</p>'
+          + (t.timing ? '<p class="cx-sub" style="margin-top:8px">' + esc(t.timing) + '</p>' : '')
+          + ((t.deliverables || []).length ? '<p class="cx-sub" style="margin-top:8px">Includes: ' + esc(t.deliverables.join('; ')) + '</p>' : '')
+          + '<p class="cx-hint" style="margin-top:12px">Private to you. Accepting does not charge you; payment begins inside the Portal after onboarding.</p>'
+          + (d.status === 'offer_approved' ? '<div class="cx-nav end"><button class="cx-btn" type="button" id="cx-accept">Accept this offer</button></div><p class="cx-status" id="cx-accept-status" role="status" aria-live="polite" style="color:#3A4155"></p>' : '')
+          + '</div>';
       }
       $('cx-view-body').innerHTML = h;
       var btn = $('cx-accept');
@@ -122,9 +263,9 @@
     function load() {
       if (!token) { show('cx-start'); return; }
       fetch(API + '/status', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) {
-        if (!r.ok) { localStorage.removeItem(LS); show('cx-start'); return; }
+        if (!r.ok) { localStorage.removeItem(LS); token = ''; show('cx-start'); return; }
         return r.json();
-      }).then(function (d) { if (d) renderView(d); }).catch(function () { show('cx-start'); });
+      }).then(function (d) { if (d) { show('cx-view-wrap'); renderView(d); } }).catch(function () { show('cx-start'); });
     }
     function accept() {
       var st = $('cx-accept-status'); st.textContent = 'Recording your acceptance…';
@@ -134,32 +275,35 @@
         var b = $('cx-accept'); if (b) b.disabled = true;
       }).catch(function () { st.textContent = 'Network error. Please try again.'; });
     }
-    $('cx-form').addEventListener('submit', function (e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var f = e.target, st = $('cx-status');
+      if (cur !== steps.length - 1) return;
+      var f = form;
       if (f.website.value) { show('cx-done'); return; } // honeypot: pretend success
+      if (!validate(0)) { go(0, 'cx-email'); validate(0); return; }
+      if (!validate(1)) { go(1, 'cx-challenge'); validate(1); return; }
       var challenge = f.challenge.value.trim(), email = f.email.value.trim();
-      if (challenge.length < 20) { st.textContent = 'Please describe your challenge in at least a sentence or two.'; return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please enter a valid work email.'; return; }
       var val = function (n) { return (f.elements[n].value || '').trim(); };
       var normalized = {};
       [['objective', 'objective'], ['current_situation', 'current_situation'], ['reported_impact', 'reported_impact'], ['people_processes_systems', 'people_processes_systems'], ['constraints', 'constraints'], ['authority', 'authority'], ['timing', 'timing'], ['information', 'information_availability']].forEach(function (p) { if (val(p[0])) normalized[p[1]] = val(p[0]); });
-      var btn = $('cx-submit'); btn.disabled = true; st.textContent = 'Structuring your challenge…';
+      var btn = $('cx-submit'); btn.disabled = true; $('cx-status').style.color = '#3A4155'; say('Submitting your challenge…');
       fetch(API, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, company: val('company'), contact_name: val('contact_name'), challenge: challenge, normalized: normalized }) }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); }).then(function (x) {
-        btn.disabled = false;
+        btn.disabled = false; $('cx-status').style.color = '';
         if (x.status === 201 && x.j.access_token) {
           token = x.j.access_token; localStorage.setItem(LS, token);
+          try { sessionStorage.removeItem(DRAFT); } catch (e) {}
           var url = location.pathname + '?t=' + encodeURIComponent(token);
           history.replaceState(null, '', url);
-          $('cx-link').innerHTML = 'Your private link: <a href="' + esc(url) + '">' + esc(url) + '</a>';
+          $('cx-link').innerHTML = 'Your private link: <a href="' + esc(url) + '">' + esc(location.origin + url) + '</a>';
           show('cx-done');
+          window.scrollTo({ top: $('cx-done').getBoundingClientRect().top + window.scrollY - 90 });
         } else {
-          st.textContent = x.j.error || 'We could not submit your challenge. Please try again or email contact@kryonixlabs.com.';
+          say(x.j.error || 'We could not submit your challenge. Please try again or email contact@kryonixlabs.com.');
         }
-      }).catch(function () { btn.disabled = false; st.textContent = 'Network error. Please try again.'; });
+      }).catch(function () { btn.disabled = false; $('cx-status').style.color = ''; say('Network error. Please try again.'); });
     });
     $('cx-view').addEventListener('click', function () { show('cx-view-wrap'); load(); });
-    if (token) { show('cx-view-wrap'); load(); }
+    if (token) { show('cx-view-wrap'); load(); } else { show('cx-start'); go(loadDraft()); window.scrollTo(0, 0); }
   })();
   </script>
   <script src="menu.js?v=nav4"></script>
