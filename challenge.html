@@ -262,14 +262,14 @@
     }
     function load() {
       if (!token) { show('cx-start'); return; }
-      fetch(API + '/status', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) {
+      fetch(API + '/status', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) {
         if (!r.ok) { localStorage.removeItem(LS); token = ''; show('cx-start'); return; }
         return r.json();
       }).then(function (d) { if (d) { show('cx-view-wrap'); renderView(d); } }).catch(function () { show('cx-start'); });
     }
     function accept() {
       var st = $('cx-accept-status'); st.textContent = 'Recording your acceptance…';
-      fetch(API + '/accept', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+      fetch(API + '/accept', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
         if (!x.ok) { st.textContent = x.j.error || 'Could not record acceptance. Please try again or email contact@kryonixlabs.com.'; return; }
         st.textContent = 'Accepted. Kryonix will invite you to the Portal to begin your engagement. Watch this page for your next step.';
         var b = $('cx-accept'); if (b) b.disabled = true;
@@ -287,7 +287,7 @@
       var normalized = {};
       [['objective', 'objective'], ['current_situation', 'current_situation'], ['reported_impact', 'reported_impact'], ['people_processes_systems', 'people_processes_systems'], ['constraints', 'constraints'], ['authority', 'authority'], ['timing', 'timing'], ['information', 'information_availability']].forEach(function (p) { if (val(p[0])) normalized[p[1]] = val(p[0]); });
       var btn = $('cx-submit'); btn.disabled = true; $('cx-status').style.color = '#3A4155'; say('Submitting your challenge…');
-      fetch(API, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, company: val('company'), contact_name: val('contact_name'), challenge: challenge, normalized: normalized }) }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); }).then(function (x) {
+      fetch(API, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, company: val('company'), contact_name: val('contact_name'), challenge: challenge, normalized: normalized }) }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); }).then(function (x) {
         btn.disabled = false; $('cx-status').style.color = '';
         if (x.status === 201 && x.j.access_token) {
           token = x.j.access_token; localStorage.setItem(LS, token);
