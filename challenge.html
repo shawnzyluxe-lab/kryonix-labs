@@ -115,10 +115,10 @@
               <div class="cx-f"><label for="cx-objective">What would a good outcome look like?</label><textarea id="cx-objective" name="objective" rows="3" maxlength="2000"></textarea></div>
             </fieldset>
             <fieldset class="cx-step" data-label="Today" hidden>
-              <legend><h2>Where things stand today.</h2><p>Skip anything you’d rather not share — unknowns are useful to us too.</p></legend>
+              <legend><h2>Where things stand today.</h2><p>Skip anything you’d rather not share. Unknowns are useful to us too.</p></legend>
               <div class="cx-f"><label for="cx-situation">What is happening today?</label><textarea id="cx-situation" name="current_situation" rows="3" maxlength="2000"></textarea></div>
-              <div class="cx-f"><label for="cx-impact">What does it cost you — time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
-              <div class="cx-f"><label for="cx-people">Who and what is involved — people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-impact">What does it cost you: time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-people">Who and what is involved: people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="3" maxlength="2000"></textarea></div>
             </fieldset>
             <fieldset class="cx-step" data-label="The decision" hidden>
               <legend><h2>The decision around it.</h2><p>This helps us write the Brief for the person who decides.</p></legend>
@@ -161,13 +161,13 @@
           <div class="cx-priv">
             <div>
               <b>Your private access link</b>
-              <span>Copy this link and keep it somewhere secure — it is the only way back to your challenge. It is the only way to see your Brief and, if you qualify, your private offer.</span>
+              <span>Copy this link and keep it somewhere secure. It is the only way back to your challenge, the only way to see your Brief and, if you qualify, your private offer.</span>
             </div>
             <button class="cx-btn ghost sm" type="button" id="cx-copy">Copy private link</button>
           </div>
           <p class="cx-copy-status" id="cx-copy-status" role="status" aria-live="polite"></p>
           <div class="cx-nav end"><button class="cx-btn" type="button" id="cx-view">View your challenge</button></div>
-          <p class="cx-hint" style="margin-top:16px;text-align:center">No payment required. No obligation to proceed — paid engagements begin in January 2027.</p>
+          <p class="cx-hint" style="margin-top:16px;text-align:center">No payment required. No obligation to proceed.</p>
         </div>
       </div>
 
@@ -204,7 +204,7 @@
     function show(id) { ['cx-start', 'cx-done', 'cx-view-wrap'].forEach(function (s) { $(s).hidden = s !== id; }); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function statusText(st) {
-      return { submitted: 'Received — Kryonix is reviewing your challenge.', in_review: 'Under review by Kryonix.', brief_ready: 'Your Business Challenge Brief is being prepared.', brief_approved: 'Your Business Challenge Brief is approved and will be delivered shortly.', brief_delivered: 'Your Business Challenge Brief is ready below.', offer_approved: 'Kryonix has prepared a private offer for you below.', offer_accepted: 'Offer accepted — Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This challenge has been closed.' }[st] || st;
+      return { submitted: 'Received. Kryonix is reviewing your challenge.', in_review: 'Under review by Kryonix.', brief_ready: 'Your Business Challenge Brief is being prepared.', brief_approved: 'Your Business Challenge Brief is approved and will be delivered shortly.', brief_delivered: 'Your Business Challenge Brief is ready below.', offer_approved: 'Kryonix has prepared a private offer for you below.', offer_accepted: 'Offer accepted. Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This challenge has been closed.' }[st] || st;
     }
     var token = new URLSearchParams(location.search).get('t') || localStorage.getItem(LS) || '';
     var form = $('cx-form');
