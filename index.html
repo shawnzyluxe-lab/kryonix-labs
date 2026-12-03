@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kryonix Labs | Decision Intelligence</title>
-  <meta name="description" content="Make the right move before the wrong one gets expensive. Kryonix Labs is a decision-intelligence company: evidence-backed decisions, verified outcomes.">
+  <meta name="description" content="Kryonix Labs is a decision intelligence company: understand your challenges, evaluate the evidence, make informed decisions and implement the right improvements, verified against evidence.">
   <meta property="og:title" content="Kryonix Labs | Decision Intelligence">
-  <meta property="og:description" content="Make the right move before the wrong one gets expensive. Kryonix Labs is a decision-intelligence company: evidence-backed decisions, verified outcomes.">
+  <meta property="og:description" content="Kryonix Labs is a decision intelligence company: understand your challenges, evaluate the evidence, make informed decisions and implement the right improvements, verified against evidence.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kryonixlabs.com/">
   <link rel="canonical" href="https://kryonixlabs.com/">
@@ -14,14 +14,22 @@
   <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=25ec9e6b32">
+  <link rel="stylesheet" href="site.css?v=nav8">
   <script>document.documentElement.className = "js";</script>
+  <style>
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cap{border-radius:18px;background:var(--bg2);border:1px solid var(--line);padding:26px 28px}
+.cap b{display:block;font-size:1.08rem;letter-spacing:-.01em;margin-bottom:8px}
+.cap p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+@media (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.caps{grid-template-columns:minmax(0,1fr)}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="index.html"><img src="brand/logo.svg" alt="" width="26" height="26">Kryonix Labs</a>
-    <nav class="nav" aria-label="Main"><a href="solve.html">Solutions</a><a href="intelligence.html">How it works</a><a href="review.html">The Review</a><a href="company.html">Company</a><span class="nsep" aria-hidden="true"></span><a class="signin" href="/portal/" rel="nofollow">Sign in</a></nav>
+    <nav class="nav" aria-label="Main"><div class="dd"><a href="solve.html">Solutions</a><button class="dd-t" type="button" aria-expanded="false" aria-label="More about Solutions"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd-m"><a href="client-portal.html">Client Portal</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a></div></div><a href="intelligence.html">How it works</a><a href="review.html">The Review</a><div class="dd"><a href="company.html">Company</a><button class="dd-t" type="button" aria-expanded="false" aria-label="More about Company"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd-m"><a href="why-kryonix.html">Why Kryonix</a><a href="company.html#mission">Mission</a><a href="security.html">Security</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div></div><span class="nsep" aria-hidden="true"></span><a class="signin" href="/portal/" rel="nofollow">Sign in</a><button class="nav-t" type="button" aria-expanded="false" aria-label="Open menu"><svg class="ico-open" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="ico-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></nav>
   </header>
   <main id="main">
     <section class="screen"><div class="w">
@@ -29,17 +37,17 @@
         <div>
           <p class="k">Decision intelligence</p>
           <h1 class="display hero-h">Make the right move before the wrong one <span class="grad">gets expensive.</span></h1>
-          <p class="say lead">We find the cause. You approve the course. Kryonix can improve the workflow, automate a step, connect existing tools or build a new system, then verify the result.</p>
-          <div class="hero-cta"><a class="pill solid" href="contact.html">Begin your Review <span aria-hidden="true">→</span></a></div>
-          <p class="hero-note">Start with a free fit check. Qualified decisions receive a defined scope, fixed fee and delivery date before payment.</p>
+          <p class="say lead">Kryonix Labs is a decision intelligence company. We help businesses understand their challenges, evaluate the evidence and make informed decisions, then implement the right improvements, from workflow redesign to AI, automation and systems. You don’t need to know which technology you require. We’ll help you find it.</p>
+          <div class="hero-cta"><a class="pill solid" href="challenge.html">Start your challenge</a></div>
+          <p class="hero-note">Start with a complimentary Business Challenge Brief, reviewed by Kryonix. Qualified challenges can progress to a Decision Readiness Review, with scope, pricing and delivery terms agreed before any commitment.</p>
           <ul class="hero-pts"><li><b>Evidence before action</b>Every recommendation and solution shows what it rests on.</li><li><b>Your decision</b>Nothing consequential happens without your approval.</li><li><b>Built and verified</b>Improve, automate, connect or build, then measure the result.</li></ul>
         </div>
         <div class="solve">
-          <a class="ad" href="review.html">
+          <a class="ad" href="client-portal.html">
             <span class="ad-badge"><span class="live"></span>Client Portal · now in private testing</span>
             <b>Your decision, from evidence to authorized action.</b>
             <i>Share evidence, follow the Review, approve the right course and carry it through to a measured result.</i>
-            <span class="pv" role="img" aria-label="Example Portal view: Decision Readiness Review, assessment in progress, stage 3 of 5. Current request: upload the current approval workflow, due Friday.">
+            <span class="pv" role="img" aria-label="Example Portal view: Decision Readiness Review, evidence in review, stage 2 of 5. Current request: upload the current approval workflow, due Friday.">
               <span class="pv-row"><code class="pv-tag">Decision Readiness Review</code></span>
               <span class="pv-row pv-status"><span>Evidence in review</span><code>02 of 05</code></span>
               <span class="pv-line"><span class="pv-fill"></span></span>
@@ -51,6 +59,24 @@
         </div>
       </div>
     </div></section>
+
+    <section class="sec-tight"><div class="w">
+      <div class="sh"><div><p class="k">What we do</p><h2 class="title">Decision intelligence first. <span class="mute">Engineering when it’s the answer.</span></h2></div><p>You don’t need to know which technology or solution you require before approaching Kryonix. Bring us the challenge; we evaluate the evidence and recommend the right course, including recommending nothing where nothing is warranted.</p></div>
+      <div class="caps">
+        <div class="cap"><b>Decision intelligence</b><p>Understand the challenge, weigh the evidence and choose the right course before spending on the wrong one.</p></div>
+        <div class="cap"><b>Business and workflow improvement</b><p>Find where work breaks down and redesign how the business actually runs.</p></div>
+        <div class="cap"><b>AI and automation</b><p>Apply AI and automation where they earn their place, never as a default.</p></div>
+        <div class="cap"><b>Systems and technology</b><p>Evaluate, connect and improve the systems your business depends on.</p></div>
+        <div class="cap"><b>Governance and operational controls</b><p>Put approvals, evidence and accountability around consequential decisions.</p></div>
+        <div class="cap"><b>Implementation and outcome verification</b><p>Implement the approved improvement and verify the result against evidence.</p></div>
+      </div>
+      <p class="quiet" style="margin-top:40px">Start with a complimentary Business Challenge Brief. Scope, pricing, availability and delivery dates are communicated privately. Implementation is scoped and authorized separately for each engagement.</p>
+    </div></section>
+    <section class="sec endcta"><div class="w" style="text-align:center;max-width:44rem;margin:0 auto">
+      <h2 class="title">Bring us the challenge. <span class="mute">We’ll help you find the right way forward.</span></h2>
+      <p class="quiet" style="margin:18px auto 0">From better business decisions to improved workflows, AI adoption and system implementation, every engagement starts with understanding what your business actually needs.</p>
+      <div class="acts" style="justify-content:center"><a class="pill solid" href="challenge.html">Start your challenge</a></div>
+    </div></section>
   </main>
   <footer>
     <div class="ftop">
@@ -59,11 +85,11 @@
         <p>Evidence-backed decisions about how your business works.</p>
         <p class="fnote"><span class="live"></span>Client Portal in private testing · access by invitation</p>
       </div>
-      <div><h4>Explore</h4><a href="solve.html">Solutions</a><a href="intelligence.html">How it works</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a><a href="review.html">See the Review →</a></div>
-      <div><h4>Company</h4><a href="company.html">About</a><a href="company.html#mission">Mission</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div>
-      <div><h4>Contact</h4><a href="contact.html">Begin your Review</a><a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a></div>
+      <div><h4>Explore</h4><a href="solve.html">Solutions</a><a href="intelligence.html">How it works</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a><a href="client-portal.html">Client Portal</a><a href="review.html">See the Review →</a></div>
+      <div><h4>Company</h4><a href="company.html">About</a><a href="why-kryonix.html">Why Kryonix</a><a href="company.html#mission">Mission</a><a href="security.html">Security</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div>
+      <div><h4>Contact</h4><a href="challenge.html">Bring us a challenge</a><a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a></div>
     </div>
-    <div class="fbottom"><span>© <span id="year"></span> Kryonix Labs. All rights reserved.</span></div>
+    <div class="fbottom"><span>© <span id="year"></span> Kryonix Labs. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="refund.html">Refund Policy</a></span></div>
   </footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -78,5 +104,6 @@
       } else { els.forEach(function (el) { el.classList.add('in'); }); }
     })();
   </script>
+  <script src="menu.js?v=nav4"></script>
 </body>
 </html>
