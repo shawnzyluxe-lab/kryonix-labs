@@ -67,6 +67,16 @@
 .cx-block{margin-top:22px;padding-top:22px;border-top:1px solid #EDEFF4}
 .cx-block p{margin:0;color:#2A3042;font-size:.95rem;line-height:1.6}
 .cx-block .cx-k{margin-bottom:8px}
+.cx-next{margin-top:22px}
+.cx-next ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:#2A3042;font-size:.93rem;line-height:1.55}
+.cx-priv{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid #E4E7EF;border-radius:14px;background:#F7F8FB}
+.cx-priv b{display:block;font-size:.9rem;color:#0E1220}
+.cx-priv span{display:block;font-size:.82rem;color:#6A7186;margin-top:4px;line-height:1.5}
+.cx-btn.sm{padding:10px 18px;font-size:.85rem;white-space:nowrap}
+.cx-copy-status{margin:8px 0 0;font-size:.85rem;color:#2F9E6E;min-height:0}
+.cx-copy-status:empty{display:none}
+@media (max-width:640px){.cx-priv{flex-direction:column;align-items:stretch}.cx-btn.sm{width:100%}}
+
 .cx-brief{white-space:pre-wrap;background:#F4F6FA;border-radius:12px;padding:16px 18px;font-size:.93rem;line-height:1.6;color:#1E2333}
 .cx-pill{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#3A4155;background:#F4F6FA;border-radius:999px;padding:6px 12px}
 .cx-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#2F9E6E}
@@ -137,12 +147,27 @@
 
       <div class="cx" id="cx-done" hidden>
         <div class="cx-card">
-          <p class="cx-k">Received</p>
-          <h2>Thank you. Your challenge is with Kryonix.</h2>
-          <p class="cx-sub">Kryonix Intelligence has structured what you told us. A person at Kryonix reviews it before anything reaches you. Your Business Challenge Brief is complimentary.</p>
-          <p class="cx-sub">Keep this private link — it is the only way to see your Brief and, if you qualify, your private offer. Your Brief appears there once Kryonix has reviewed and released it.</p>
-          <p class="cx-link" id="cx-link"></p>
+          <p class="cx-k">Challenge received</p>
+          <h2>Your next step starts here.</h2>
+          <p class="cx-sub">Thank you for trusting Kryonix with your business challenge. Your submission has been received and is ready for review.</p>
+          <div class="cx-next">
+            <p class="cx-k">What happens next</p>
+            <ol>
+              <li>Kryonix reviews your challenge.</li>
+              <li>We may request additional clarification.</li>
+              <li>Your complimentary Business Challenge Brief is delivered to your private workspace.</li>
+            </ol>
+          </div>
+          <div class="cx-priv">
+            <div>
+              <b>Your private access link</b>
+              <span>Copy this link and keep it somewhere secure — it is the only way back to your challenge. It is the only way to see your Brief and, if you qualify, your private offer.</span>
+            </div>
+            <button class="cx-btn ghost sm" type="button" id="cx-copy">Copy private link</button>
+          </div>
+          <p class="cx-copy-status" id="cx-copy-status" role="status" aria-live="polite"></p>
           <div class="cx-nav end"><button class="cx-btn" type="button" id="cx-view">View your challenge</button></div>
+          <p class="cx-hint" style="margin-top:16px;text-align:center">No payment required. No obligation to proceed — paid engagements begin in January 2027.</p>
         </div>
       </div>
 
@@ -294,7 +319,14 @@
           try { sessionStorage.removeItem(DRAFT); } catch (e) {}
           var url = location.pathname + '?t=' + encodeURIComponent(token);
           history.replaceState(null, '', url);
-          $('cx-link').innerHTML = 'Your private link: <a href="' + esc(url) + '">' + esc(location.origin + url) + '</a>';
+          window.__cxPrivateUrl = location.origin + url;
+          $('cx-copy').dataset.url = window.__cxPrivateUrl;
+          $('cx-copy').addEventListener('click', function () {
+            var st = $('cx-copy-status');
+            var done = function () { st.textContent = 'Private link copied to your clipboard.'; };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.__cxPrivateUrl).then(done).catch(function () { st.textContent = ''; });
+            else { var ta = document.createElement('textarea'); ta.value = window.__cxPrivateUrl; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); }
+          });
           show('cx-done');
           window.scrollTo({ top: $('cx-done').getBoundingClientRect().top + window.scrollY - 90 });
         } else {
