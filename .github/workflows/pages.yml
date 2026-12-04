@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site/brand
           cp index.html solve.html intelligence.html review.html client-portal.html why-kryonix.html security.html company.html contact.html challenge.html privacy.html terms.html refund.html styles.css site.css menu.js robots.txt sitemap.xml CNAME _site/
-          cp brand/logo.svg brand/wordmark.svg _site/brand/
+          cp brand/logo.svg brand/logo.png brand/wordmark.svg _site/brand/
           find _site -type f | sort
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
