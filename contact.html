@@ -93,12 +93,40 @@
       var fallback = ' Please email <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a> instead.';
       if (!form.dataset.endpoint) { button.disabled = true; return; }
       function say(html) { status.innerHTML = html; }
+      // The website inquiry is the single canonical commercial intake: a commercial challenge
+      // ("Enterprise decision intelligence") is submitted to the Challenge Experience pipeline,
+      // where Kryonix Intelligence evaluates it and the Founder qualifies it. Other categories
+      // (partnership, research, investor relations, other) stay on the general inquiry worker.
+      function submitChallenge(data, token) {
+        var challenge = (data.get('challenge') || '').trim();
+        if (challenge.length < 20) { say('Please describe your challenge in at least a sentence or two.'); button.disabled = false; return; }
+        var payload = { email: data.get('email') || '', company: data.get('organization') || '', contact_name: data.get('name') || '', challenge: challenge, turnstile_token: token };
+        fetch('/portal/api/challenge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (res) { return res.json().then(function (body) { return { status: res.status, ok: res.ok, body: body }; }); })
+          .then(function (r) {
+            if (r.ok && r.body && r.body.id) {
+              try { localStorage.setItem('kryonix.challenge.token', r.body.access_token); } catch (e) {}
+              form.reset();
+              say('Thank you. Your challenge has been received' + (r.body.id ? ' (reference ' + r.body.id + ')' : '') + '. We may contact you about next steps. <a href="challenge.html?t=' + encodeURIComponent(r.body.access_token) + '">View your challenge status</a>.');
+              return;
+            }
+            if (r.status === 409) { form.reset(); say('We already have an open challenge for this email address and will follow up with you about it.'); return; }
+            if (r.status === 400 && r.body && r.body.error) say('Please check your details: ' + r.body.error + '.');
+            else say('We couldn’t send your challenge.' + fallback);
+            button.disabled = false;
+          })
+          .catch(function () { say('We couldn’t send your challenge.' + fallback); button.disabled = false; })
+          .finally(function () { if (window.turnstile) window.turnstile.reset(); });
+      }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
+        var data = new FormData(form);
+        // Honeypot: pretend success without sending anything (the inquiry worker does the same server-side).
+        if ((data.get('website') || '').trim() !== '') { form.reset(); say('Thank you. Your inquiry has been received. We may contact you about next steps.'); return; }
         var token = window.turnstile ? window.turnstile.getResponse() : '';
         if (!token) { say('Please complete the verification check above.'); return; }
-        var data = new FormData(form);
+        if ((data.get('category') || '') === 'Enterprise decision intelligence') { button.disabled = true; say('Sending…'); submitChallenge(data, token); return; }
         var payload = { turnstileToken: token };
         ['name', 'email', 'organization', 'category', 'challenge', 'website'].forEach(function (k) { payload[k] = data.get(k) || ''; });
         button.disabled = true;
