@@ -277,13 +277,17 @@
           + '<p><b>' + esc(t.scope || 'Decision Readiness Review') + '</b>' + (t.price_cents != null ? ' · ' + esc('$' + (t.price_cents / 100).toLocaleString('en-US') + ' ' + (t.currency || '').toUpperCase()) : '') + '</p>'
           + (t.timing ? '<p class="cx-sub" style="margin-top:8px">' + esc(t.timing) + '</p>' : '')
           + ((t.deliverables || []).length ? '<p class="cx-sub" style="margin-top:8px">Includes: ' + esc(t.deliverables.join('; ')) + '</p>' : '')
-          + '<p class="cx-hint" style="margin-top:12px">Private to you. Accepting does not charge you; payment begins inside the Portal after onboarding.</p>'
+          + '<p class="cx-hint" style="margin-top:12px">Private to you. Accepting confirms your written scope and terms; verified Stripe payment precedes Client Portal onboarding.</p>'
           + (d.status === 'offer_approved' ? '<div class="cx-nav end"><button class="cx-btn" type="button" id="cx-accept">Accept this offer</button></div><p class="cx-status" id="cx-accept-status" role="status" aria-live="polite" style="color:#3A4155"></p>' : '')
+          + (d.status === 'offer_accepted' && !d.paid ? '<div class="cx-nav end"><button class="cx-btn" type="button" id="cx-pay">Proceed to secure payment →</button></div><p class="cx-status" id="cx-pay-status" role="status" aria-live="polite" style="color:#3A4155"></p>' : '')
+          + (d.paid ? '<p class="cx-sub" style="margin-top:12px;color:#0F6E56"><b>Payment verified.</b> Your engagement is active. Kryonix is provisioning your Client Portal access and will confirm by email.</p>' : '')
           + '</div>';
       }
       $('cx-view-body').innerHTML = h;
       var btn = $('cx-accept');
       if (btn) btn.addEventListener('click', accept);
+      var pbtn = $('cx-pay');
+      if (pbtn) pbtn.addEventListener('click', startCheckout);
     }
     function load() {
       if (!token) { show('cx-start'); return; }
@@ -296,9 +300,19 @@
       var st = $('cx-accept-status'); st.textContent = 'Recording your acceptance…';
       fetch(API + '/accept', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
         if (!x.ok) { st.textContent = x.j.error || 'Could not record acceptance. Please try again or email contact@kryonixlabs.com.'; return; }
-        st.textContent = 'Accepted. Kryonix will invite you to the Portal to begin your engagement. Watch this page for your next step.';
-        var b = $('cx-accept'); if (b) b.disabled = true;
+        st.textContent = 'Offer accepted. Continue to secure payment below.';
+        load();
       }).catch(function () { st.textContent = 'Network error. Please try again.'; });
+    }
+    function startCheckout() {
+      var st = $('cx-pay-status'), b = $('cx-pay');
+      if (b) b.disabled = true;
+      st.textContent = 'Opening secure Stripe checkout…';
+      fetch(API + '/checkout', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+        if (x.ok && x.j.url) { location.href = x.j.url; return; }
+        if (b) b.disabled = false;
+        st.textContent = x.j.error || 'Checkout is not available yet. Contact contact@kryonixlabs.com for your payment link.';
+      }).catch(function () { if (b) b.disabled = false; st.textContent = 'Network error. Please try again.'; });
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
