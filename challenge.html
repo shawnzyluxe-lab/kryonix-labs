@@ -92,9 +92,9 @@
   <main id="main">
     <section class="screen"><div class="w">
       <div class="rhead">
-        <div><p class="k">Start a Project</p><h1 class="title">Tell us what you need built, fixed, <span class="mute">or clarified.</span></h1></div>
-        <div><p class="lede" style="margin:0">Whether you know exactly what needs to be engineered or have a complex operational challenge to unpack, share the essentials here. We review every submission personally and return a proportionate next step: a direct engineering proposal, remediation sprint or standalone diagnostic.</p>
-        <p class="note"><i class="dot"></i>Complimentary initial qualification. Private, scope-based pricing and acceptance criteria are agreed before any commitment or payment.</p></div>
+        <div><p class="k">Start a Project · Consultation</p><h1 class="title">Tell us what you need built, fixed, <span class="mute">or optimized.</span></h1></div>
+        <div><p class="lede" style="margin:0">Whether you are planning new system development, integration, workflow automation, AI implementation or an operational consultation, share your requirements here. Kryonix evaluates your context and recommends the right commercial path, subject to Founder review.</p>
+        <p class="note"><i class="dot"></i>Complimentary initial evaluation. Requirements, scope, pricing and delivery dates are agreed in writing before any commitment or payment.</p></div>
       </div>
 
       <div class="cx" id="cx-start">
@@ -103,34 +103,34 @@
           <div class="cx-bar" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="cx-barfill"></i></div>
           <form id="cx-form" novalidate>
             <fieldset class="cx-step" data-label="About you">
-              <legend><h2>Let’s start with you.</h2><p>Tell us who you are so we can return your Brief to the right person.</p></legend>
+              <legend><h2>Let’s start with you.</h2><p>Tell us who you are so we can return our initial assessment and recommended next steps to the right person.</p></legend>
               <div class="cx-f"><label for="cx-name">Your name</label><input id="cx-name" name="contact_name" autocomplete="name" maxlength="120" placeholder="Enter your name"></div>
               <div class="cx-f"><label for="cx-email">Work email <span class="req">Required</span></label><input id="cx-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@company.com"></div>
               <div class="cx-f"><label for="cx-company">Company</label><input id="cx-company" name="company" autocomplete="organization" maxlength="160" placeholder="Your company"></div>
             </fieldset>
-            <fieldset class="cx-step" data-label="Your project" hidden>
-              <legend><h2>What are we working on?</h2><p>Plain business language is enough. Tell us whether you want direct implementation, remediation, automation, or discovery first.</p></legend>
-              <div class="cx-f"><label for="cx-intent">How can we help?</label><select id="cx-intent" name="engagement_intent"><option value="build_or_integrate">Direct engineering, integration, or AI implementation</option><option value="fix_or_remediate">System, workflow, or AI remediation sprint</option><option value="diagnose_challenge">Complex challenge needing a Decision Readiness Review first</option><option value="ongoing_optimization">Ongoing system optimization and support</option></select></div>
-              <div class="cx-f"><label for="cx-challenge">Describe the project or business challenge <span class="req">Required</span></label><textarea id="cx-challenge" name="challenge" rows="5" required maxlength="4000" placeholder="e.g. We need to connect our ERP and billing systems with automated exception handling, or repair an unreliable AI workflow before scaling."></textarea><span class="cx-hint">Don’t include passwords, account numbers or confidential records. Full technical access is arranged securely after scope agreement.</span></div>
+            <fieldset class="cx-step" data-label="Requirements" hidden>
+              <legend><h2>What are you looking to build, improve or solve?</h2><p>Plain business language is enough. Share your requirements and goals; the right commercial engagement emerges from your context and our review.</p></legend>
+              <div class="cx-f"><label for="cx-intent">Primary focus</label><select id="cx-intent" name="engagement_intent"><option value="build_or_integrate">New system development, integration or AI implementation</option><option value="fix_or_remediate">Workflow automation or system remediation</option><option value="ongoing_optimization">Ongoing system optimization and support</option><option value="diagnose_challenge">Advisory consultation or complex technical discovery</option></select></div>
+              <div class="cx-f"><label for="cx-challenge">Describe your requirements, project or challenge <span class="req">Required</span></label><textarea id="cx-challenge" name="challenge" rows="5" required maxlength="4000" placeholder="e.g. We need to connect our ERP and billing systems with automated exception handling, build a custom operational tool, or improve an unreliable AI workflow."></textarea><span class="cx-hint">Don’t include passwords, account numbers or confidential records. Full technical access is arranged securely after agreement.</span></div>
               <div class="cx-f"><label for="cx-objective">What would a successful outcome look like?</label><textarea id="cx-objective" name="objective" rows="3" maxlength="2000"></textarea></div>
             </fieldset>
-            <fieldset class="cx-step" data-label="Today" hidden>
-              <legend><h2>Where things stand today.</h2><p>Skip anything you’d rather not share. Unknowns are useful to us too.</p></legend>
+            <fieldset class="cx-step" data-label="Current state" hidden>
+              <legend><h2>Where things stand today.</h2><p>Skip anything you’d rather not share. Unknowns and constraints are useful context too.</p></legend>
               <div class="cx-f"><label for="cx-situation">What is happening today?</label><textarea id="cx-situation" name="current_situation" rows="3" maxlength="2000"></textarea></div>
-              <div class="cx-f"><label for="cx-impact">What does it cost you: time, money, risk, missed work?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
-              <div class="cx-f"><label for="cx-people">Who and what is involved: people, processes, systems?</label><textarea id="cx-people" name="people_processes_systems" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-impact">What is the business impact: time, cost, risk or missed opportunity?</label><textarea id="cx-impact" name="reported_impact" rows="3" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-people">Who and what is involved: teams, workflows or systems?</label><textarea id="cx-people" name="people_processes_systems" rows="3" maxlength="2000"></textarea></div>
             </fieldset>
-            <fieldset class="cx-step" data-label="The decision" hidden>
-              <legend><h2>The decision around it.</h2><p>This helps us write the Brief for the person who decides.</p></legend>
-              <div class="cx-f"><label for="cx-constraints">Any constraints we should respect?</label><textarea id="cx-constraints" name="constraints" rows="2" maxlength="2000"></textarea></div>
-              <div class="cx-f"><label for="cx-authority">Who would make the decision?</label><input id="cx-authority" name="authority" maxlength="500" placeholder="e.g. I decide; our operations lead implements"></div>
-              <div class="cx-f"><label for="cx-timing">When does it need to move, and why?</label><input id="cx-timing" name="timing" maxlength="500"></div>
-              <div class="cx-f"><label for="cx-info">What information do you already have? What is unclear or missing?</label><textarea id="cx-info" name="information" rows="2" maxlength="2000"></textarea></div>
+            <fieldset class="cx-step" data-label="Priorities" hidden>
+              <legend><h2>Priorities, constraints and timing.</h2><p>This helps us tailor the recommended solution and proposal for the people who decide and implement.</p></legend>
+              <div class="cx-f"><label for="cx-constraints">Any technical, operational or budget constraints?</label><textarea id="cx-constraints" name="constraints" rows="2" maxlength="2000"></textarea></div>
+              <div class="cx-f"><label for="cx-authority">Who approves the engagement?</label><input id="cx-authority" name="authority" maxlength="500" placeholder="e.g. I decide; our operations lead implements"></div>
+              <div class="cx-f"><label for="cx-timing">What is your target timeline, and why?</label><input id="cx-timing" name="timing" maxlength="500"></div>
+              <div class="cx-f"><label for="cx-info">What documentation or supporting information do you already have? What is still unclear?</label><textarea id="cx-info" name="information" rows="2" maxlength="2000"></textarea></div>
             </fieldset>
             <section class="cx-step" data-label="Review" hidden aria-labelledby="cx-rv-h">
               <h2 id="cx-rv-h">Review before you submit.</h2><p class="cx-sub">Check your answers. Use Back or Edit to change anything.</p>
               <dl class="cx-review" id="cx-review"></dl>
-              <p class="cx-free"><b>Your Business Challenge Brief is complimentary.</b> A person at Kryonix reviews it before it is delivered to you. Submitting creates no engagement and no charge.</p>
+              <p class="cx-free"><b>Initial evaluation and consultation are complimentary.</b> Kryonix reviews your submission personally before responding with a clear recommendation or proposal. Submitting creates no engagement and no charge.</p>
             </section>
             <div class="hp" aria-hidden="true"><label for="cx-web">Website</label><input id="cx-web" name="website" tabindex="-1" autocomplete="off"></div>
             <p class="cx-status" id="cx-status" role="status" aria-live="polite"></p>
@@ -141,39 +141,39 @@
               <button class="cx-btn" type="submit" id="cx-submit" hidden>Submit for Kryonix review</button>
             </div>
           </form>
-          <p class="cx-privacy">We use these details only to review your challenge and respond. They are stored securely, never sold, and deleted on request: <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <p class="cx-privacy">We use these details only to evaluate your requirements and respond. They are stored securely, never sold, and deleted on request: <a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
         </div>
       </div>
 
       <div class="cx" id="cx-done" hidden>
         <div class="cx-card">
-          <p class="cx-k">Challenge received</p>
+          <p class="cx-k">Inquiry received</p>
           <h2>Your next step starts here.</h2>
-          <p class="cx-sub">Thank you for trusting Kryonix with your business challenge. Your submission has been received and is ready for review.</p>
+          <p class="cx-sub">Thank you for sharing your requirements with Kryonix. Your submission has been received and is ready for review.</p>
           <div class="cx-next">
             <p class="cx-k">What happens next</p>
             <ol>
-              <li>Kryonix reviews your challenge.</li>
-              <li>We may request additional clarification.</li>
-              <li>Your complimentary Business Challenge Brief is delivered to your private workspace.</li>
+              <li>Kryonix evaluates your requirements and context.</li>
+              <li>We may follow up for brief clarification or a consultation call.</li>
+              <li>Your initial summary and recommended next step are delivered to your private link.</li>
             </ol>
           </div>
           <div class="cx-priv">
             <div>
               <b>Your private access link</b>
-              <span>Copy this link and keep it somewhere secure. It is the only way back to your challenge, the only way to see your Brief and, if you qualify, your private offer.</span>
+              <span>Copy this link and keep it somewhere secure. It is the only way back to your inquiry, your initial summary and, if you qualify, your private proposal and offer.</span>
             </div>
             <button class="cx-btn ghost sm" type="button" id="cx-copy">Copy private link</button>
           </div>
           <p class="cx-copy-status" id="cx-copy-status" role="status" aria-live="polite"></p>
-          <div class="cx-nav end"><button class="cx-btn" type="button" id="cx-view">View your challenge</button></div>
+          <div class="cx-nav end"><button class="cx-btn" type="button" id="cx-view">View your inquiry</button></div>
           <p class="cx-hint" style="margin-top:16px;text-align:center">No payment required. No obligation to proceed.</p>
         </div>
       </div>
 
       <div class="cx" id="cx-view-wrap" hidden>
         <div class="cx-card">
-          <p class="cx-k">Your challenge</p>
+          <p class="cx-k">Your inquiry</p>
           <div id="cx-view-body"><p class="cx-sub">Loading…</p></div>
         </div>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div><h4>Explore</h4><a href="solve.html">Solutions</a><a href="intelligence.html">How it works</a><a href="review.html#receive">What you receive</a><a href="review.html#questions">Questions</a><a href="client-portal.html">Client Portal</a><a href="review.html">See the Review →</a></div>
       <div><h4>Company</h4><a href="company.html">About</a><a href="why-kryonix.html">Why Kryonix</a><a href="company.html#mission">Mission</a><a href="security.html">Security</a><a href="mailto:contact@kryonixlabs.com?subject=Partnership">Partnerships</a></div>
-      <div><h4>Contact</h4><a href="challenge.html">Bring us a challenge</a><a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a></div>
+      <div><h4>Contact</h4><a href="challenge.html">Start a project</a><a href="contact.html">General inquiries</a><a href="mailto:contact@kryonixlabs.com">contact@kryonixlabs.com</a></div>
     </div>
     <div class="fbottom"><span>© <span id="year"></span> Kryonix Labs. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="refund.html">Refund Policy</a></span></div>
   </footer>
@@ -204,10 +204,12 @@
     function show(id) { ['cx-start', 'cx-done', 'cx-view-wrap'].forEach(function (s) { $(s).hidden = s !== id; }); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function statusText(st) {
-      return { submitted: 'Received. Kryonix is reviewing your challenge.', in_review: 'Under review by Kryonix.', brief_ready: 'Your Business Challenge Brief is being prepared.', brief_approved: 'Your Business Challenge Brief is approved and will be delivered shortly.', brief_delivered: 'Your Business Challenge Brief is ready below.', offer_approved: 'Kryonix has prepared a private offer for you below.', offer_accepted: 'Offer accepted. Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This challenge has been closed.' }[st] || st;
+      return { submitted: 'Received. Kryonix is reviewing your requirements.', in_review: 'Under review by Kryonix.', brief_ready: 'Your initial summary is being prepared.', brief_approved: 'Your initial summary is approved and will be delivered shortly.', brief_delivered: 'Your initial summary is ready below.', offer_approved: 'Kryonix has prepared a private proposal and offer for you below.', offer_accepted: 'Offer accepted. Kryonix will invite you to the Portal to begin.', handed_off: 'You are in the Kryonix Portal. Sign in to continue.', closed: 'This inquiry has been closed.' }[st] || st;
     }
     var token = new URLSearchParams(location.search).get('t') || localStorage.getItem(LS) || '';
+    var intentParam = new URLSearchParams(location.search).get('intent') || '';
     var form = $('cx-form');
+    if (intentParam === 'consultation' && $('cx-intent') && !sessionStorage.getItem(DRAFT)) $('cx-intent').value = 'diagnose_challenge';
     var steps = Array.prototype.slice.call(form.querySelectorAll('.cx-step'));
     var cur = 0, QUESTIONS = 4;
     var fields = Array.prototype.slice.call(form.querySelectorAll('.cx-step input, .cx-step textarea, .cx-step select'));
@@ -265,11 +267,11 @@
     function renderView(d) {
       var h = '<p class="cx-pill">' + esc(statusText(d.status)) + '</p>';
       if (d.company) h += '<p class="cx-sub" style="margin-top:12px">' + esc(d.company) + '</p>';
-      h += '<div class="cx-block"><p class="cx-k">Your challenge</p><p>' + esc(d.challenge) + '</p></div>';
+      h += '<div class="cx-block"><p class="cx-k">Your requirements</p><p>' + esc(d.challenge) + '</p></div>';
       if (d.brief) {
-        h += '<div class="cx-block"><p class="cx-k">Business Challenge Brief · complimentary · reviewed and released by Kryonix</p><div class="cx-brief">' + esc(d.brief.body) + '</div></div>';
+        h += '<div class="cx-block"><p class="cx-k">Initial Assessment Brief · complimentary · reviewed and released by Kryonix</p><div class="cx-brief">' + esc(d.brief.body) + '</div></div>';
       } else if (d.status !== 'closed') {
-        h += '<div class="cx-block"><p class="cx-k">Business Challenge Brief</p><p>Your complimentary Brief will appear here once a person at Kryonix has reviewed and released it.</p></div>';
+        h += '<div class="cx-block"><p class="cx-k">Initial Assessment Brief</p><p>Your complimentary summary will appear here once Kryonix has reviewed and released it.</p></div>';
       }
       if (d.offer) {
         var t = d.offer.terms || {};
