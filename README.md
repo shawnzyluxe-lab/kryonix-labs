@@ -11,3 +11,15 @@ Static landing site for Kryonix Labs, the decision-intelligence technology compa
 ## Deploy
 
 Pushes to `main` are deployed automatically to GitHub Pages at https://kryonixlabs.com.
+
+## Landing sign-in
+
+Run the static routing checks with `python3 -B -m unittest discover -s tests -v`.
+Before merging, a maintainer must add `sign-in.html` to the `cp` allowlist in
+`.github/workflows/pages.yml` so GitHub Pages publishes the chooser. The bot token
+lacks the `workflow` scope required to make that update.
+Release the chooser only after Kryonix OS and its Access policy are live (plan Phase 2).
+To roll back a released chooser, revert the Phase 4 website commit and its Pages
+allowlist update together, before rolling back any upstream OS phase. This restores
+the previous direct Portal links.
+The website change has no schema, data, DNS or Access changes to reverse.
